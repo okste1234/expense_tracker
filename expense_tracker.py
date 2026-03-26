@@ -16,6 +16,9 @@ def load_expenses():
             return json.load(f)
     except FileNotFoundError:
         return []
+    except json.JSONDecodeError:
+        print("Warning: Corrupted or empty file. Resetting data.")
+        return []
     
 
 # Function to save expenses to the JSON file
